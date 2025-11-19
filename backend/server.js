@@ -25,6 +25,7 @@ import educationRoutes from './routes/education.js';
 import contactRoutes from './routes/contact.js';
 import personalInfoRoutes from './routes/personalInfo.js';
 import socialLinkRoutes from './routes/socialLinks.js';
+import themeRoutes from './routes/themes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -94,6 +95,7 @@ app.use('/api/education', educationRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/personal-info', personalInfoRoutes);
 app.use('/api/social-links', socialLinkRoutes);
+app.use('/api/themes', themeRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -117,7 +119,8 @@ app.get('/', (req, res) => {
       education: '/api/education',
       contact: '/api/contact',
       personalInfo: '/api/personal-info',
-      socialLinks: '/api/social-links'
+      socialLinks: '/api/social-links',
+      themes: '/api/themes'
     }
   });
 });
