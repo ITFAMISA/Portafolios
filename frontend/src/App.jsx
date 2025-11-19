@@ -14,17 +14,20 @@ import AdminExperiences from '@pages/admin/Experiences';
 import AdminEducation from '@pages/admin/Education';
 import AdminMessages from '@pages/admin/Messages';
 import AdminSettings from '@pages/admin/Settings';
+import AdminThemes from '@pages/admin/Themes';
 
 // Context
 import { AuthProvider } from '@context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 
 // Protected Route
 import ProtectedRoute from '@components/common/ProtectedRoute';
 
 function App() {
   return (
-    <AuthProvider>
-      <Router>
+    <ThemeProvider>
+      <AuthProvider>
+        <Router>
         <div className="min-h-screen bg-dark-900">
           <Routes>
             {/* Public Routes */}
@@ -40,6 +43,7 @@ function App() {
             <Route path="/admin/education" element={<ProtectedRoute><AdminEducation /></ProtectedRoute>} />
             <Route path="/admin/messages" element={<ProtectedRoute><AdminMessages /></ProtectedRoute>} />
             <Route path="/admin/settings" element={<ProtectedRoute><AdminSettings /></ProtectedRoute>} />
+            <Route path="/admin/themes" element={<ProtectedRoute><AdminThemes /></ProtectedRoute>} />
           </Routes>
 
           {/* Toast Notifications */}
@@ -69,6 +73,7 @@ function App() {
         </div>
       </Router>
     </AuthProvider>
+    </ThemeProvider>
   );
 }
 

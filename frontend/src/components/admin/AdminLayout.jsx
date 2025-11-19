@@ -9,6 +9,7 @@ import {
   FaGraduationCap,
   FaEnvelope,
   FaCog,
+  FaPalette,
   FaSignOutAlt,
   FaBars,
   FaTimes,
@@ -28,6 +29,7 @@ const AdminLayout = ({ children }) => {
     { name: 'Experiences', path: '/admin/experiences', icon: <FaBriefcase /> },
     { name: 'Education', path: '/admin/education', icon: <FaGraduationCap /> },
     { name: 'Messages', path: '/admin/messages', icon: <FaEnvelope /> },
+    { name: 'Themes', path: '/admin/themes', icon: <FaPalette /> },
     { name: 'Settings', path: '/admin/settings', icon: <FaCog /> },
   ];
 

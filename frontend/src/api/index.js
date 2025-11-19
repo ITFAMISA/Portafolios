@@ -79,6 +79,20 @@ export const socialLinksAPI = {
   delete: (id) => axios.delete(`/social-links/${id}`),
 };
 
+// Themes API
+export const themesAPI = {
+  getAll: () => axios.get('/themes'),
+  getActive: () => axios.get('/themes/active'),
+  getPreviews: () => axios.get('/themes/previews'),
+  getByCategory: (category) => axios.get(`/themes/category/${category}`),
+  getById: (id) => axios.get(`/themes/${id}`),
+  create: (data) => axios.post('/themes', data),
+  update: (id, data) => axios.put(`/themes/${id}`, data),
+  activate: (id) => axios.put(`/themes/${id}/activate`),
+  delete: (id) => axios.delete(`/themes/${id}`),
+  reorder: (order) => axios.post('/themes/reorder', { order }),
+};
+
 export default {
   auth: authAPI,
   projects: projectsAPI,
@@ -88,4 +102,5 @@ export default {
   contact: contactAPI,
   personalInfo: personalInfoAPI,
   socialLinks: socialLinksAPI,
+  themes: themesAPI,
 };

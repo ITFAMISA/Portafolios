@@ -195,7 +195,7 @@ VITE_UPLOADS_URL=http://localhost:5000/uploads
 
 ## 📊 Database Schema
 
-The application uses 11 main tables:
+The application uses 12 main tables:
 
 1. **users** - Admin authentication
 2. **personal_info** - Portfolio owner details
@@ -208,19 +208,60 @@ The application uses 11 main tables:
 9. **social_links** - Social media links
 10. **site_settings** - Site configuration
 11. **contact_messages** - Contact form submissions
+12. **themes** - Color palette themes
 
-## 🎨 Customization
+## 🎨 Theme System
 
-### Colors
+### 8 Professional Color Palettes
 
-Edit `frontend/tailwind.config.js` to customize the color scheme:
+The portfolio includes a sophisticated theme system with 8 pre-built themes:
 
-```javascript
-colors: {
-  primary: {
-    500: '#3b82f6',  // Your brand color
-    // ...
-  }
+1. **Cyberpunk Neon** (Default) - Electric blues and vibrant cyans
+2. **Ocean Deep** - Deep ocean blues with turquoise accents
+3. **Sunset Blaze** - Warm oranges and purples
+4. **Forest Emerald** - Rich emerald greens with natural tones
+5. **Purple Dream** - Elegant purples and magentas
+6. **Monochrome Pro** - Sleek grays and whites
+7. **Crimson Fire** - Bold reds and deep crimsons
+8. **Arctic Ice** - Cool blues and icy whites
+
+### Features
+
+- ✅ Dynamic theme switching without page refresh
+- ✅ Modular CSS variables architecture
+- ✅ Category-based organization (Vibrant, Professional, Creative, Nature, Minimal)
+- ✅ Admin panel for theme management
+- ✅ Persistent storage in localStorage and database
+- ✅ Dark/Light mode toggle independent of themes
+- ✅ RESTful API for theme operations
+
+### Using Themes
+
+**As a User:**
+- Click the palette icon in the navigation bar
+- Browse themes by category
+- Preview themes instantly
+- Your selection is automatically saved
+
+**As an Admin:**
+- Navigate to `/admin/themes`
+- Activate, preview, or delete themes
+- Create custom themes (coming soon)
+
+**For Developers:**
+See [THEMES_DOCUMENTATION.md](./THEMES_DOCUMENTATION.md) for complete technical documentation.
+
+### Quick Theme Customization
+
+Themes use CSS variables that can be customized:
+
+```css
+:root {
+  --color-primary-500: #3b82f6;
+  --color-accent-500: #06b6d4;
+  --color-dark-900: #0f172a;
+  --gradient-from: #3b82f6;
+  --gradient-to: #06b6d4;
 }
 ```
 
@@ -325,6 +366,11 @@ DELETE /api/projects/:id         # Delete project
 POST   /api/technologies         # Create technology
 PUT    /api/technologies/:id     # Update technology
 DELETE /api/technologies/:id     # Delete technology
+
+POST   /api/themes               # Create theme
+PUT    /api/themes/:id           # Update theme
+PUT    /api/themes/:id/activate  # Activate theme
+DELETE /api/themes/:id           # Delete theme
 
 # Similar CRUD endpoints for:
 # - /api/experiences
